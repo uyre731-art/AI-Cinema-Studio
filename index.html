@@ -1,143 +1,149 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Cinema Studio | استوديو السينما</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>استوديو المسلسلات</title>
 <style>
-:root{--bg:#0b1020;--panel:#121a2d;--panel2:#18233a;--line:#26334d;--text:#eef3ff;--muted:#9aa9c2;--gold:#d7ad67;--green:#43c69a;--red:#ef7373;--blue:#78a9ff}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#172642 0,transparent 32%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}
-button,input{font:inherit}button{cursor:pointer;border:0}
-.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
-.sidebar{background:#0d1425;border-left:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:22px}
-.brand{display:flex;align-items:center;gap:12px;padding:5px 8px 18px;border-bottom:1px solid var(--line)}
-.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#e6c17d,#9d7136);display:grid;place-items:center;color:#151b29;font-size:22px;font-weight:bold}
-.brand strong{display:block;font-size:15px}.brand small{color:var(--muted);font-size:11px}
-.nav-label{color:#71819e;font-size:11px;padding:0 12px;margin-bottom:6px}
-.nav{display:flex;flex-direction:column;gap:5px}
-.nav button{color:#b9c6dc;background:transparent;text-align:right;padding:12px;border-radius:10px;display:flex;gap:12px;align-items:center}
-.nav button:hover,.nav button.active{background:#1a2943;color:#fff}.nav button.active{border-right:3px solid var(--gold)}
-.nav .ico{width:22px;text-align:center;font-size:17px}
-.sidebar-foot{margin-top:auto;border:1px solid var(--line);background:#111c30;padding:14px;border-radius:13px;color:var(--muted);font-size:12px;line-height:1.8}
-.main{padding:28px 34px;max-width:1500px;width:100%;margin:auto}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:28px}
-.eyebrow{color:var(--gold);font-size:12px;margin-bottom:8px}.topbar h1{font-size:27px;margin:0 0 7px}.sub{color:var(--muted);font-size:13px}
-.actions{display:flex;gap:9px;flex-wrap:wrap}
-.btn{padding:11px 16px;border-radius:10px;background:#243450;color:#eaf0ff;border:1px solid #344766}
-.btn.primary{background:linear-gradient(135deg,#e4bd78,#bd8d4a);color:#1b1b20;font-weight:bold;border:0}
-.btn:hover{filter:brightness(1.1)}
-.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
-.card{background:linear-gradient(180deg,rgba(24,35,58,.96),rgba(17,26,44,.96));border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}
-.stat{grid-column:span 3;display:flex;align-items:center;justify-content:space-between}
-.stat .num{font-size:26px;font-weight:bold;margin-top:8px}.stat .label{font-size:12px;color:var(--muted)}
-.stat .symbol{width:43px;height:43px;border-radius:13px;background:#243653;display:grid;place-items:center;font-size:20px}
-.section{grid-column:span 8}.right{grid-column:span 4}
-.card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:10px}
-.card h2{font-size:16px;margin:0}.muted{color:var(--muted);font-size:12px}
-.project{display:flex;align-items:center;gap:13px;padding:13px 0;border-bottom:1px solid var(--line)}
-.project:last-child{border-bottom:0}.poster{width:55px;height:66px;border-radius:9px;background:linear-gradient(145deg,#594d50,#172d48);display:grid;place-items:center;font-size:23px}
-.project-info{flex:1}.project-info strong{font-size:14px}.project-info small{display:block;color:var(--muted);margin-top:7px;font-size:11px}
-.pill{font-size:10px;padding:5px 9px;border-radius:30px;background:#233e38;color:#75e0b6;white-space:nowrap}.pill.warn{background:#493a25;color:#f0c77e}.pill.red{background:#482b35;color:#ff9aa5}
-.engine{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);gap:8px}.engine:last-child{border:0}
-.engine strong{font-size:12px}.engine small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
-.dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-left:7px;background:var(--green)}.dot.red{background:var(--red)}.dot.amber{background:var(--gold)}
-.pipeline{grid-column:span 12}.steps{display:grid;grid-template-columns:repeat(7,1fr);gap:9px}
-.step{background:#121e33;border:1px solid var(--line);padding:13px 8px;border-radius:12px;text-align:center;color:#dce6f8;font-size:11px}
-.step span{display:block;font-size:20px;margin-bottom:8px}.step:hover{border-color:var(--gold)}
-.character{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
-.avatar{width:57px;height:65px;border-radius:10px;background:linear-gradient(145deg,#b68c64,#263b55);display:grid;place-items:center;font-size:22px}
-.character-info{flex:1}.character-info strong{font-size:13px}.character-info small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
-.lock{background:#243c35;color:#81e0b5;padding:7px 10px;border-radius:8px;font-size:11px}
-.note{border:1px dashed #52627e;border-radius:12px;padding:13px;color:var(--muted);font-size:12px;line-height:1.8;margin-top:12px}
-.page{display:none}.page.active{display:block}
-.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:15px}
-input{background:#0d1729;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:11px 13px;min-width:220px}
-.toast{position:fixed;bottom:22px;left:22px;background:#203d36;border:1px solid #3b806c;color:#bff4df;padding:12px 16px;border-radius:10px;display:none;z-index:10}
-footer{color:#6f7f99;font-size:10px;text-align:center;padding:25px 0}
-@media(max-width:950px){.app{grid-template-columns:1fr}.sidebar{border-left:0;border-bottom:1px solid var(--line);padding:12px}.brand{padding-bottom:10px}.nav{display:grid;grid-template-columns:repeat(4,1fr)}.nav-label,.sidebar-foot{display:none}.nav button{justify-content:center;padding:9px 5px;font-size:11px}.nav .ico{display:none}.main{padding:20px 15px}.stat{grid-column:span 6}.section,.right{grid-column:span 12}.steps{grid-template-columns:repeat(4,1fr)}}
-@media(max-width:520px){.topbar{align-items:flex-start;flex-direction:column}.topbar h1{font-size:22px}.stat{grid-column:span 6;padding:13px}.stat .num{font-size:21px}.steps{grid-template-columns:repeat(2,1fr)}.nav{grid-template-columns:repeat(4,1fr)}}
+:root{--bg:#f4f6f5;--card:#fff;--fg:#17201e;--muted:#55625f;--line:#cbd5d2;--accent:#0f6b5c;--on:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#101514;--card:#1a2220;--fg:#e8efed;--muted:#a3b1ad;--line:#35423f;--accent:#5fd0b8;--on:#06211b;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 system-ui,sans-serif}
+.wrap{max-width:640px;margin:auto;padding:16px}
+h1{font-size:23px;margin:0 0 12px}
+nav{display:flex;gap:6px;overflow-x:auto;margin-bottom:14px}
+button,.file{font:600 15px system-ui,sans-serif;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:0 14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+.main,nav button.on{background:var(--accent);color:var(--on);border-color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;display:grid;gap:10px;min-width:0}
+label{display:grid;gap:4px;color:var(--muted);font-size:14px}
+input,textarea,select{box-sizing:border-box;width:100%;font:16px system-ui,sans-serif;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+textarea{min-height:90px}
+input[type=file]{display:none}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}
+img,video{max-width:100%;border-radius:8px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);padding:10px;border-radius:8px;margin:0;font:14px/1.6 system-ui,sans-serif}
+.note{color:var(--muted);font-size:14px}
 </style>
 </head>
 <body>
-<div class="app">
-<aside class="sidebar">
-  <div class="brand"><div class="logo">✦</div><div><strong>AI CINEMA STUDIO</strong><small>استوديو الإنتاج الذكي</small></div></div>
-  <div>
-    <div class="nav-label">مساحة العمل</div>
-    <nav class="nav">
-      <button class="active" data-page="home"><span class="ico">▦</span>لوحة التحكم</button>
-      <button data-page="projects"><span class="ico">▣</span>المشاريع</button>
-      <button data-page="characters"><span class="ico">♙</span>الشخصيات</button>
-      <button data-page="locations"><span class="ico">⌂</span>الأماكن</button>
-      <button data-page="voices"><span class="ico">♫</span>الأصوات</button>
-      <button data-page="scenes"><span class="ico">▤</span>المشاهد</button>
-      <button data-page="engines"><span class="ico">✧</span>محركات التوليد</button>
-      <button data-page="settings"><span class="ico">⚙</span>الإعدادات</button>
-    </nav>
-  </div>
-  <div class="sidebar-foot">نسخة أولية للتصميم<br>سيتم ربط خدمات التوليد الفعلية في مرحلة لاحقة.</div>
-</aside>
-<main class="main">
-  <section id="home" class="page active">
-    <div class="topbar"><div><div class="eyebrow">مساحة الإبداع والإنتاج</div><h1>مرحباً بك في استوديوك السينمائي</h1><div class="sub">حوّل فكرتك إلى عالم سينمائي متكامل، مشهداً بعد مشهد.</div></div><div class="actions"><button class="btn" onclick="notify('قريباً: إعدادات الحساب')">حسابي</button><button class="btn primary" onclick="newProject()">＋ مشروع جديد</button></div></div>
-    <div class="grid">
-      <div class="card stat"><div><div class="label">المشاريع</div><div class="num" id="projectCount">3</div></div><div class="symbol">▣</div></div>
-      <div class="card stat"><div><div class="label">الشخصيات المحفوظة</div><div class="num">12</div></div><div class="symbol">♙</div></div>
-      <div class="card stat"><div><div class="label">المشاهد المعتمدة</div><div class="num">28</div></div><div class="symbol">▤</div></div>
-      <div class="card stat"><div><div class="label">محركات متاحة حالياً</div><div class="num">2</div></div><div class="symbol">✧</div></div>
-      <div class="card section">
-        <div class="card-head"><h2>المشاريع الأخيرة</h2><button class="btn" onclick="showPage('projects')">عرض الكل</button></div>
-        <div id="projectList">
-          <div class="project"><div class="poster">🎬</div><div class="project-info"><strong>ظلال المدينة</strong><small>مسلسل · الموسم الأول · 8 حلقات</small></div><span class="pill">قيد التطوير</span></div>
-          <div class="project"><div class="poster">🎞️</div><div class="project-info"><strong>آخر رسالة</strong><small>فيلم قصير · 12 مشهداً</small></div><span class="pill warn">مراجعة</span></div>
-          <div class="project"><div class="poster">📺</div><div class="project-info"><strong>حكاية منتج</strong><small>إعلان · 30 ثانية</small></div><span class="pill">فكرة أولية</span></div>
-        </div>
-      </div>
-      <div class="card right">
-        <div class="card-head"><h2>حالة محركات التوليد</h2><span class="muted">مثال توضيحي</span></div>
-        <div class="engine"><div><strong><i class="dot"></i> محرك تجريبي A</strong><small>آخر فحص: غير متصل فعلياً</small></div><span class="pill">رصيد متاح</span></div>
-        <div class="engine"><div><strong><i class="dot red"></i> محرك تجريبي B</strong><small>آخر فحص: غير متصل فعلياً</small></div><span class="pill red">انتهى الرصيد</span></div>
-        <div class="engine"><div><strong><i class="dot amber"></i> محرك تجريبي C</strong><small>بانتظار الربط</small></div><span class="pill warn">غير مفحوص</span></div>
-        <div class="note">لن يتم إرسال أي طلب حقيقي إلى مواقع التوليد قبل إضافة تكامل رسمي ومفاتيح API المصرّح بها.</div>
-      </div>
-      <div class="card pipeline">
-        <div class="card-head"><h2>مراحل الإنتاج</h2><span class="muted">مسار العمل الأساسي</span></div>
-        <div class="steps">
-          <div class="step"><span>📖</span>فهم القصة</div><div class="step"><span>♙</span>الشخصيات</div><div class="step"><span>♫</span>الأصوات</div><div class="step"><span>⌂</span>الأماكن</div><div class="step"><span>🎬</span>السيناريو</div><div class="step"><span>🎥</span>الإخراج</div><div class="step"><span>✂️</span>المونتاج</div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section id="projects" class="page">
-    <div class="topbar"><div><div class="eyebrow">إدارة الأعمال</div><h1>المشاريع</h1><div class="sub">كل مسلسل أو فيلم أو إعلان في مساحة مستقلة.</div></div><button class="btn primary" onclick="newProject()">＋ مشروع جديد</button></div>
-    <div class="card"><div class="card-head"><h2>قائمة المشاريع</h2></div><div id="allProjects"></div></div>
-  </section>
-  <section id="characters" class="page">
-    <div class="topbar"><div><div class="eyebrow">هوية بصرية ثابتة</div><h1>استوديو الشخصيات</h1><div class="sub">احفظ المراجع والوصف الدقيق، ثم اقفل الهوية المعتمدة.</div></div><button class="btn primary" onclick="notify('سيتم فتح منشئ الشخصيات في المرحلة التالية')">＋ شخصية جديدة</button></div>
-    <div class="grid"><div class="card section"><div class="card-head"><h2>الشخصيات المحفوظة</h2><span class="pill">قفل الهوية</span></div>
-      <div class="character"><div class="avatar">👨🏻</div><div class="character-info"><strong>خالد</strong><small>35 سنة · ثوب أبيض · صوت سعودي</small></div><button class="lock" onclick="toggleLock(this)">🔒 مقفلة</button></div>
-      <div class="character"><div class="avatar">👩🏻</div><div class="character-info"><strong>نورة</strong><small>29 سنة · وصف مرجعي محفوظ</small></div><button class="lock" onclick="toggleLock(this)">🔒 مقفلة</button></div>
-      <div class="character"><div class="avatar">👨🏽</div><div class="character-info"><strong>سعد</strong><small>42 سنة · وصف مرجعي محفوظ</small></div><button class="lock" onclick="toggleLock(this)">🔒 مقفلة</button></div>
-    </div><div class="card right"><h2>ملف الهوية</h2><p class="muted">يحتوي ملف كل شخصية على:</p><div class="note">الوصف النصي الدقيق · الصور المرجعية · زوايا الوجه · الشعر والبشرة والجسم · الملابس · الصوت واللهجة · سجل الإصدارات.</div><div class="note">قفل الهوية يمنع تغيير النسخة المعتمدة تلقائياً. أي تعديل ينشئ إصداراً جديداً بعد موافقتك.</div></div></div>
-  </section>
-  <section id="locations" class="page"><div class="topbar"><div><div class="eyebrow">عوالم القصة</div><h1>الأماكن والديكورات</h1><div class="sub">مواقع ثابتة وغرف متعددة وزوايا تصوير محفوظة.</div></div><button class="btn primary" onclick="notify('منشئ الأماكن قيد التخطيط')">＋ مكان جديد</button></div><div class="card"><h2>مكتبة المواقع</h2><div class="note">ستظهر هنا المنازل والغرف والشوارع والمكاتب، مع صور مرجعية ومخططات وزوايا كاميرا وسجل تغييرات لكل موقع.</div></div></section>
-  <section id="voices" class="page"><div class="topbar"><div><div class="eyebrow">الأداء والحوار</div><h1>الأصوات واللهجات</h1><div class="sub">ملف صوتي مستقل لكل شخصية.</div></div><button class="btn primary" onclick="notify('إضافة صوت جديد ستكون متاحة بعد ربط محرك الصوت')">＋ صوت جديد</button></div><div class="card"><h2>مكتبة الأصوات</h2><div class="note">اختيار العمر التقريبي ونبرة الصوت واللهجة، وتجربة الأداء وحفظه وربطه بالشخصية.</div></div></section>
-  <section id="scenes" class="page"><div class="topbar"><div><div class="eyebrow">نظام المخرج</div><h1>المشاهد واللقطات</h1><div class="sub">قسّم المشهد الطويل إلى مقاطع مترابطة وراجع كل مقطع قبل اعتماده.</div></div><button class="btn primary" onclick="notify('أضف مشروعاً أولاً لإنشاء المشاهد')">＋ مشهد جديد</button></div><div class="card"><h2>ذاكرة استمرارية الأحداث</h2><div class="note">يحفظ النظام آخر لقطة معتمدة، وضعية الشخصيات، الملابس، مواقع العناصر، الإضاءة، واتجاه الحركة؛ ثم يستخدمها كمرجع للمقطع التالي. جودة الاستمرارية تعتمد على إمكانات محرك التوليد.</div></div></section>
-  <section id="engines" class="page"><div class="topbar"><div><div class="eyebrow">التوليد المرن</div><h1>محركات الذكاء الاصطناعي</h1><div class="sub">اكتشاف الخدمات المجانية وتسجيل الرصيد ونتائج الاختبارات.</div></div><button class="btn primary" onclick="notify('سيبدأ فحص المحركات بعد بناء التكاملات الرسمية')">⌕ فحص المحركات</button></div><div class="card"><h2>سجل المحركات</h2><div class="engine"><div><strong>محرك A</strong><small>حالة توضيحية · يحتاج ربط API</small></div><span class="pill">رصيد متاح</span></div><div class="engine"><div><strong>محرك B</strong><small>حالة توضيحية · يحتاج ربط API</small></div><span class="pill red">انتهى الرصيد</span></div><div class="engine"><div><strong>محرك C</strong><small>حالة توضيحية · لم يتم فحصه</small></div><span class="pill warn">غير مفحوص</span></div><div class="note">سيبحث النظام عن الخطط المجانية والرصيد اليومي، لكنه لن يتجاوز حدود المواقع أو ينشئ حسابات آلياً أو يستخدم خدمة مدفوعة دون إذنك.</div></div></section>
-  <section id="settings" class="page"><div class="topbar"><div><div class="eyebrow">تفضيلات الاستوديو</div><h1>الإعدادات</h1><div class="sub">خيارات المشروع والخصوصية والتصدير.</div></div></div><div class="card"><h2>إعدادات عامة</h2><div class="note">اللغة: العربية · اتجاه الواجهة: RTL · وضع الإنتاج: هجين · اعتماد المشاهد: يدوي · السماح بالتكاليف المدفوعة: يتطلب موافقة صريحة.</div></div></section>
-  <footer>AI Cinema Studio · Prototype v0.1 · واجهة أولية قابلة للتطوير</footer>
-</main>
+<div class="wrap">
+<h1>استوديو المسلسلات</h1>
+<nav id="nav"></nav>
+<main id="view"></main>
 </div>
-<div class="toast" id="toast"></div>
 <script>
-function notify(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',2600)}
-function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='projects')renderProjects()}
-document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
-function toggleLock(btn){const locked=btn.textContent.includes('مقفلة');btn.textContent=locked?'🔓 غير مقفلة':'🔒 مقفلة';btn.style.background=locked?'#493a25':'#243c35';btn.style.color=locked?'#f0c77e':'#81e0b5';notify(locked?'تم فتح القفل في النموذج التجريبي':'تم قفل الهوية في النموذج التجريبي')}
-let projects=[{name:'ظلال المدينة',type:'مسلسل',detail:'الموسم الأول · 8 حلقات',status:'قيد التطوير'},{name:'آخر رسالة',type:'فيلم قصير',detail:'12 مشهداً',status:'مراجعة'},{name:'حكاية منتج',type:'إعلان',detail:'30 ثانية',status:'فكرة أولية'}];
-function projectMarkup(p){return `<div class="project"><div class="poster">🎬</div><div class="project-info"><strong>${p.name}</strong><small>${p.type} · ${p.detail}</small></div><span class="pill">${p.status}</span></div>`}
-function renderProjects(){document.getElementById('allProjects').innerHTML=projects.map(projectMarkup).join('')}
-function newProject(){const name=prompt('ما اسم المشروع الجديد؟');if(!name||!name.trim())return;projects.unshift({name:name.trim(),type:'مشروع جديد',detail:'لم تتم إضافة الحلقات بعد',status:'فكرة أولية'});document.getElementById('projectCount').textContent=projects.length;document.getElementById('projectList').innerHTML=projects.slice(0,4).map(projectMarkup).join('');renderProjects();notify('تم إنشاء المشروع في النموذج التجريبي')}
+"use strict";
+const KEY="musalsal-v1";
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const sample=()=>({story:"صالح صاحب دكان في صنعاء القديمة، وجاره فؤاد يطلب منه سلفة.",dialect:"يمنية صنعانية",
+chars:[{id:uid(),name:"صالح",age:"50",look:"لحية قصيرة فيها شيب، ثوب أبيض، كوت رمادي، شال على الرأس",voice:"رجل كبير، هادئ وساخر",ok:false},{id:uid(),name:"فؤاد",age:"30",look:"نحيف، لحية سوداء قصيرة، ثوب بيج، كوت كحلي وجنبية",voice:"شاب مرح سريع الكلام",ok:false}],
+places:[{id:uid(),name:"دكان صالح",look:"دكان صغير في صنعاء القديمة، باب خشبي، رفوف، طاولة عليها دفتر ديون، ضوء العصر",ok:false}],
+scenes:[{id:uid(),name:"السلفة",place:"دكان صالح",camera:"لقطة متوسطة ثابتة",text:"فؤاد: كيف حالك يا عم صالح؟\nصالح: إذا جيت تشتي سلفة، ماشي.",ok:false}],
+words:"الآن = ذلحين\nأريد = أشتي\nهنا = هانا",
+engines:[["Google Flow","https://labs.google/flow",5,"يومي"],["PixVerse","https://pixverse.ai",3,"يومي"],["Dreamina","https://dreamina.capcut.com",3,"يومي"],["Kling AI","https://klingai.com",2,"يومي"],["Krea AI","https://www.krea.ai",3,"يومي"],["Hailuo AI","https://hailuoai.video",2,"ترحيبي"],["Pika","https://pika.art",2,"شهري"],["Luma Dream Machine","https://lumalabs.ai/dream-machine",2,"شهري"],["Vidu","https://www.vidu.com",2,"يومي"],["Runway","https://runwayml.com",5,"مرة واحدة"]].map(e=>({id:uid(),name:e[0],url:e[1],credits:e[2],renew:e[3]}))});
+const valid=d=>d&&["chars","places","scenes"].every(k=>Array.isArray(d[k])&&d[k].every(x=>x&&typeof x==="object"&&/^[a-z0-9]+$/.test(x.id)));
+let data=sample();
+try{const s=JSON.parse(localStorage.getItem(KEY));if(valid(s)){data=s;if(!Array.isArray(data.engines))data.engines=sample().engines}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){alert("تعذر الحفظ. صدّر نسخة احتياطية.")}}
+
+/* images and videos live in IndexedDB */
+let dbp;
+function db(){return dbp||(dbp=new Promise((res,rej)=>{const r=indexedDB.open("musalsal",1);r.onupgradeneeded=()=>r.result.createObjectStore("media");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}))}
+async function media(mode,fn){const d=await db();return new Promise((res,rej)=>{const t=d.transaction("media",mode);const q=fn(t.objectStore("media"));t.oncomplete=()=>res(q.result);t.onerror=t.onabort=()=>rej(t.error)})}
+const getM=id=>media("readonly",s=>s.get(id));
+const setM=(id,b)=>media("readwrite",s=>s.put(b,id));
+const delM=id=>media("readwrite",s=>s.delete(id));
+
+function el(tag,text,cls){const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}
+function btn(box,text,fn,cls){const b=el("button",text,cls);b.type="button";b.onclick=fn;box.appendChild(b);return b}
+function field(box,label,obj,key,opts){const l=el("label",label);let i;
+ if(Array.isArray(opts)){i=el("select");opts.forEach(o=>{const op=el("option",o);op.value=o;i.appendChild(op)})}else i=el(opts||"input");
+ i.value=obj[key]||"";i.oninput=()=>{obj[key]=i.value;if(obj.ok)obj.ok=false;save();box.dispatchEvent(new Event("edited"))};l.appendChild(i);box.appendChild(l);return i}
+function pick(box,text,accept,fn){const l=el("label",text,"file");const i=el("input");i.type="file";i.accept=accept;i.onchange=()=>i.files[0]&&fn(i.files[0]);l.appendChild(i);box.appendChild(l)}
+async function preview(box,id,tag){try{const b=await getM(id);if(!b)return;const m=el(tag);m.src=URL.createObjectURL(b);if(tag==="video"){m.controls=true;m.playsInline=true}else m.alt="الصورة المرجعية";box.appendChild(m)}catch(e){box.appendChild(el("p","تعذر عرض الملف","note"))}}
+
+function prompt_(kind,o){
+ if(kind==="chars")return "Photorealistic portrait, front view, plain background, natural light. Keep the same face in every image. Age "+(o.age||"")+". Appearance: "+(o.look||"");
+ if(kind==="places")return "Photorealistic cinematic view, eye level, no people. "+(o.name||"")+": "+(o.look||"");
+ const p=data.places.find(x=>x.name===o.place);
+ const who=data.chars.filter(c=>c.name&&(o.text||"").includes(c.name));
+ return "Photorealistic cinematic scene. Camera: "+(o.camera||"")+"\nLocation: "+(o.place||"")+(p?" - "+p.look:"")+"\nCharacters (match reference images): "+who.map(c=>c.name+": "+c.look).join(" | ")+"\nVoices: "+who.map(c=>c.name+": "+c.voice).join(" | ")+"\nDialogue in "+data.dialect+" Arabic:\n"+(o.text||"")}
+function copyBtn(box,pre){const b=btn(box,"انسخ الوصف",()=>{const fail=()=>{getSelection().selectAllChildren(pre);b.textContent="انسخ النص المحدد"};navigator.clipboard?navigator.clipboard.writeText(pre.textContent).then(()=>b.textContent="تم النسخ",fail):fail()},"main")}
+
+const tabs=[["story","القصة"],["chars","الشخصيات"],["places","الأماكن"],["scenes","المشاهد"],["director","المخرج"],["engines","المحركات"],["words","القاموس"],["backup","النسخ"]];
+let tab="story";
+function go(t){tab=t;render()}
+function render(){
+ const nav=document.getElementById("nav"),v=document.getElementById("view");nav.textContent="";v.textContent="";
+ tabs.forEach(t=>btn(nav,t[1],()=>go(t[0]),tab===t[0]?"on":""));
+ const card=()=>{const c=el("section",null,"card");v.appendChild(c);return c};
+ if(tab==="story"){const c=card();field(c,"القصة",data,"story","textarea");field(c,"اللهجة",data,"dialect",["يمنية صنعانية","نجدية","حجازية","مصرية","شامية"]);btn(c,"التالي: الشخصيات",()=>go("chars"),"main");return}
+ if(tab==="words"){const c=card();field(c,"قاموس اللهجة (كل كلمة في سطر)",data,"words","textarea").style.minHeight="300px";c.appendChild(el("p","راجع الكلمات مع شخص يتكلم اللهجة.","note"));return}
+ if(tab==="backup")return backup(card());
+ if(tab==="engines")return enginesView(v,card);
+ if(tab==="director")return director(v,card);
+ data[tab].forEach(o=>{const c=card(),kind=tab;
+  field(c,"الاسم",o,"name");
+  if(kind==="chars"){field(c,"العمر",o,"age");field(c,"الشكل والملابس",o,"look","textarea");field(c,"الصوت",o,"voice")}
+  if(kind==="places")field(c,"وصف المكان",o,"look","textarea");
+  if(kind==="scenes"){field(c,"المكان",o,"place",["",...data.places.map(p=>p.name)]);field(c,"الكاميرا",o,"camera",["لقطة متوسطة ثابتة","لقطة قريبة","لقطة واسعة","حركة بطيئة للأمام"]);field(c,"الحوار (الاسم: الكلام)",o,"text","textarea")}
+  const pre=el("pre",prompt_(kind,o));pre.dir="auto";c.appendChild(pre);
+  if(kind!=="scenes"){const box=el("div");c.appendChild(box);preview(box,o.id,"img");pick(c,"ارفع الصورة المرجعية","image/*",f=>setM(o.id,f).then(()=>{o.ok=false;save();render()},()=>alert("تعذر حفظ الصورة")))}
+  const r=el("div",null,"row");c.appendChild(r);copyBtn(r,pre);
+  if(kind==="scenes")btn(r,"🎬 توليد المشهد",()=>generate(o,pre));
+  let ap;if(kind!=="scenes")ap=btn(r,o.ok?"معتمد ✓":"اعتمد",()=>{o.ok=!o.ok;save();render()});
+  btn(r,"حذف",()=>{if(!confirm("تحذف "+(o.name||"هذا العنصر")+"؟"))return;data[kind]=data[kind].filter(x=>x!==o);save();delM(o.id).finally(render)});
+  c.addEventListener("edited",()=>{pre.textContent=prompt_(kind,o);if(ap)ap.textContent="اعتمد"})});
+ btn(v,"+ إضافة",()=>{data[tab].push({id:uid(),name:"",ok:false,camera:"لقطة متوسطة ثابتة"});save();render()},"main")}
+
+
+function enginesView(v,card){
+ const c0=card();c0.appendChild(el("strong","ترتيب التوليد التلقائي"));
+ c0.appendChild(el("p","الرقم هنا هو عدد المقاطع المتبقية عندك في كل موقع. عدّله حسب حسابك. زر التوليد يختار أول محرك فيه رصيد، ينسخ الوصف، ويفتح الموقع، وينقص مقطعًا واحدًا.","note"));
+ btn(c0,"تجديد اليومي",()=>{const d=sample().engines;data.engines.forEach(e=>{if(e.renew==="يومي"){const f=d.find(x=>x.name===e.name);if(f)e.credits=f.credits}});save();render()},"main");
+ data.engines.forEach((e,i)=>{const c=card();
+  c.appendChild(el("strong",(i+1)+". "+e.name+(e.credits>0?" ✓":" — خلص")));
+  c.appendChild(el("p","التجديد: "+e.renew+" · "+e.url,"note"));
+  const r=el("div",null,"row");c.appendChild(r);
+  btn(r,"− مقطع",()=>{e.credits=Math.max(0,e.credits-1);save();render()});
+  const inp=el("input");inp.type="number";inp.min="0";inp.value=e.credits;inp.onchange=()=>{e.credits=Math.max(0,+inp.value||0);save();render()};r.appendChild(inp);
+  btn(r,"+ مقطع",()=>{e.credits++;save();render()});
+  btn(r,"افتح الموقع",()=>open(e.url,"_blank"));
+ });
+}
+async function generate(scene,pre){
+ const e=(data.engines||[]).find(x=>x.credits>0);
+ if(!e){alert("خلصت كل المحركات. جدّد اليومي أو عدّل الرصيد من تبويب المحركات.");go("engines");return}
+ try{await navigator.clipboard.writeText(pre.textContent)}catch(err){}
+ e.credits--;save();
+ alert("تم نسخ وصف المشهد. المحرك المختار: "+e.name+"\nالصق الوصف هناك وولّد، وبعدين ارفع الفيديو في غرفة المخرج.\nالمتبقي عنده: "+e.credits);
+ open(e.url,"_blank");
+}
+
+function director(v,card){
+ if(!data.scenes.length){card().appendChild(el("p","أضف مشهدًا أولًا."));return}
+ data.scenes.forEach((o,n)=>{const c=card();c.appendChild(el("strong","مشهد "+(n+1)+": "+(o.name||"")+(o.ok?" ✓":"")));
+  const box=el("div");c.appendChild(box);preview(box,o.id,"video");
+  pick(c,"ارفع فيديو المشهد","video/*",f=>setM(o.id,f).then(()=>{o.ok=false;save();render()},()=>alert("تعذر حفظ الفيديو، قد تكون المساحة ممتلئة")));
+  const r=el("div",null,"row");c.appendChild(r);
+  btn(r,o.ok?"إلغاء الاعتماد":"اعتمد المشهد",async()=>{if(!o.ok&&!await getM(o.id)){alert("ارفع الفيديو أولًا");return}o.ok=!o.ok;save();render()},"main")});
+ const c=card();const done=data.scenes.filter(s=>s.ok).length;
+ c.appendChild(el("strong","المعتمد: "+done+" من "+data.scenes.length));
+ if(done===data.scenes.length)btn(c,"شغّل الحلقة كاملة",()=>play(c),"main");else c.appendChild(el("p","اعتمد كل المشاهد عشان تشغّل الحلقة.","note"))}
+
+async function play(box){
+ const old=box.querySelector("video");if(old)old.remove();
+ const clips=(await Promise.all(data.scenes.map(s=>getM(s.id)))).filter(Boolean);
+ if(!clips.length)return;
+ const m=el("video");m.controls=true;m.playsInline=true;let i=0;
+ m.src=URL.createObjectURL(clips[0]);
+ m.onended=()=>{if(++i<clips.length){URL.revokeObjectURL(m.src);m.src=URL.createObjectURL(clips[i]);m.play()}};
+ box.appendChild(m);m.play().catch(()=>{})}
+
+function backup(c){
+ c.appendChild(el("p","النسخة تحفظ النصوص فقط. الصور والفيديو تبقى في جهازك، فاحتفظ بأصولها.","note"));
+ btn(c,"صدّر نسخة",()=>{const a=el("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));a.download="musalsal-backup.json";document.body.appendChild(a);a.click();a.remove()},"main");
+ pick(c,"استورد نسخة","application/json,.json",async f=>{try{const d=JSON.parse(await f.text());if(!valid(d))throw 0;if(!confirm("تستبدل البيانات الحالية بالنسخة؟"))return;data=d;save();go("story")}catch(e){alert("الملف غير صالح")}})}
+render();
 </script>
 </body>
 </html>
